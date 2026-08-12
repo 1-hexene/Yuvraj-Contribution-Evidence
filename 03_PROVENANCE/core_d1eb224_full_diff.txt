@@ -1,0 +1,614 @@
+commit d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+Author: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+Date:   Tue Jul 21 17:22:51 2026 +1000
+
+    Add admin flaw-mapping API and wire Admin upload tagging.
+    
+    Expose admin-only CRUD endpoints for ETSI/MITRE flaw mappings per firmware version, and create mappings from the admin upload form after successful firmware upload.
+
+diff --git a/backend/README.md b/backend/README.md
+index 314b4ff..9aca288 100644
+--- a/backend/README.md
++++ b/backend/README.md
+@@ -134,6 +134,11 @@ flask --app wsgi run --debug
+ | POST   | `/api/documents`      | Upload a device document, **admin only** (201 / 400 / 401 / 403) |
+ | GET    | `/api/documents`      | List device documents; **requires** `Authorization: Bearer` (200 / 401) |
+ | GET    | `/api/documents/{id}/download` | Download a device document; **requires** `Authorization: Bearer` (200 / 401 / 404) |
++| POST   | `/api/firmware/{id}/flaws` | Create a flaw mapping linked to a firmware version, **admin only** (201 / 400 / 401 / 403 / 404) |
++| GET    | `/api/firmware/{id}/flaws` | List flaw mappings for a firmware version, **admin only** (200 / 401 / 403 / 404) |
++| GET    | `/api/flaws/{id}`     | Read a single flaw mapping, **admin only** (200 / 401 / 403 / 404) |
++| PATCH  | `/api/flaws/{id}`     | Update a flaw mapping, **admin only** (200 / 400 / 401 / 403 / 404) |
++| DELETE | `/api/flaws/{id}`     | Delete a flaw mapping, **admin only** (204 / 401 / 403 / 404) |
+ 
+ ### POST /api/firmware
+ 
+@@ -162,6 +167,23 @@ Admins upload device documentation (specs, network diagrams) via
+ recorded in the `documents` table. Any authenticated user can list documents and
+ download one by id.
+ 
++### Flaw mappings (answer key)
++
++Admins tag each firmware version with the ETSI EN 303 645 provisions and MITRE
++ATT&CK techniques it violates. These endpoints are **admin only** — evaluator
++tokens receive `403`.
++
++| Method | Path | Body |
++| ------ | ---- | ---- |
++| POST | `/api/firmware/{id}/flaws` | JSON: `name`, `etsi_provision`, `description` (required); `mitre_attack`, `firmware_location` (optional) |
++| GET | `/api/firmware/{id}/flaws` | — |
++| GET | `/api/flaws/{id}` | — |
++| PATCH | `/api/flaws/{id}` | JSON: any updatable fields |
++| DELETE | `/api/flaws/{id}` | — |
++
++Each mapping is linked to the firmware version via the `firmware_flaws` join
++table. Deleting a mapping removes the link automatically.
++
+ ### POST /api/auth/register
+ 
+ Registers a new user with the default `evaluator` role.
+diff --git a/backend/app/api/__init__.py b/backend/app/api/__init__.py
+index 52f08a4..a2f438e 100644
+--- a/backend/app/api/__init__.py
++++ b/backend/app/api/__init__.py
+@@ -14,5 +14,6 @@ from app.api import (  # noqa: E402,F401  (imports register routes)
+     documents,
+     downloads,
+     firmware,
++    flaws,
+     health,
+ )
+diff --git a/backend/app/api/flaws.py b/backend/app/api/flaws.py
+new file mode 100644
+index 0000000..c81b9e2
+--- /dev/null
++++ b/backend/app/api/flaws.py
+@@ -0,0 +1,128 @@
++from flask import jsonify, request
++
++from app.api import api_bp
++from app.extensions import db
++from app.models import FlawMapping, Firmware
++from app.security import role_required
++
++_UPDATABLE_FIELDS = (
++    "name",
++    "etsi_provision",
++    "mitre_attack",
++    "description",
++    "firmware_location",
++)
++
++
++def _validate_flaw_payload(data, *, require_all: bool) -> tuple[dict | None, dict]:
++    """Return (cleaned_payload, errors)."""
++    if not isinstance(data, dict):
++        return None, {"body": "JSON object required"}
++
++    cleaned = {}
++    errors = {}
++
++    for field in _UPDATABLE_FIELDS:
++        if field not in data:
++            if require_all and field in {"name", "etsi_provision", "description"}:
++                errors[field] = f"{field.replace('_', ' ').title()} is required"
++            continue
++
++        value = data[field]
++        if value is None:
++            if field in {"name", "etsi_provision", "description"}:
++                errors[field] = f"{field.replace('_', ' ').title()} is required"
++            else:
++                cleaned[field] = None
++            continue
++
++        if not isinstance(value, str):
++            errors[field] = "Must be a string"
++            continue
++
++        stripped = value.strip()
++        if field in {"name", "etsi_provision", "description"} and not stripped:
++            errors[field] = f"{field.replace('_', ' ').title()} is required"
++            continue
++
++        cleaned[field] = stripped if stripped else None
++
++    if errors:
++        return None, errors
++    return cleaned, {}
++
++
++@api_bp.post("/firmware/<int:firmware_id>/flaws")
++@role_required("admin")
++def create_flaw_mapping(firmware_id):
++    """POST /api/firmware/<id>/flaws — create and link a flaw mapping (admin only)."""
++    firmware = db.session.get(Firmware, firmware_id)
++    if firmware is None:
++        return jsonify({"error": "Firmware not found"}), 404
++
++    payload, errors = _validate_flaw_payload(request.get_json(silent=True), require_all=True)
++    if errors:
++        return jsonify({"errors": errors}), 400
++
++    flaw = FlawMapping(**payload)
++    firmware.flaws.append(flaw)
++    db.session.add(flaw)
++    db.session.commit()
++
++    return jsonify(flaw.to_dict()), 201
++
++
++@api_bp.get("/firmware/<int:firmware_id>/flaws")
++@role_required("admin")
++def list_flaw_mappings(firmware_id):
++    """GET /api/firmware/<id>/flaws — list flaw mappings for a firmware version (admin only)."""
++    firmware = db.session.get(Firmware, firmware_id)
++    if firmware is None:
++        return jsonify({"error": "Firmware not found"}), 404
++
++    return jsonify([flaw.to_dict() for flaw in firmware.flaws]), 200
++
++
++@api_bp.get("/flaws/<int:flaw_id>")
++@role_required("admin")
++def get_flaw_mapping(flaw_id):
++    """GET /api/flaws/<id> — read a single flaw mapping (admin only)."""
++    flaw = db.session.get(FlawMapping, flaw_id)
++    if flaw is None:
++        return jsonify({"error": "Flaw mapping not found"}), 404
++
++    return jsonify(flaw.to_dict()), 200
++
++
++@api_bp.patch("/flaws/<int:flaw_id>")
++@role_required("admin")
++def update_flaw_mapping(flaw_id):
++    """PATCH /api/flaws/<id> — update a flaw mapping (admin only)."""
++    flaw = db.session.get(FlawMapping, flaw_id)
++    if flaw is None:
++        return jsonify({"error": "Flaw mapping not found"}), 404
++
++    payload, errors = _validate_flaw_payload(request.get_json(silent=True), require_all=False)
++    if errors:
++        return jsonify({"errors": errors}), 400
++    if not payload:
++        return jsonify({"error": "No updatable fields provided"}), 400
++
++    for field, value in payload.items():
++        setattr(flaw, field, value)
++
++    db.session.commit()
++    return jsonify(flaw.to_dict()), 200
++
++
++@api_bp.delete("/flaws/<int:flaw_id>")
++@role_required("admin")
++def delete_flaw_mapping(flaw_id):
++    """DELETE /api/flaws/<id> — delete a flaw mapping (admin only)."""
++    flaw = db.session.get(FlawMapping, flaw_id)
++    if flaw is None:
++        return jsonify({"error": "Flaw mapping not found"}), 404
++
++    db.session.delete(flaw)
++    db.session.commit()
++    return "", 204
+diff --git a/backend/tests/test_flaw_mappings.py b/backend/tests/test_flaw_mappings.py
+new file mode 100644
+index 0000000..07da264
+--- /dev/null
++++ b/backend/tests/test_flaw_mappings.py
+@@ -0,0 +1,264 @@
++"""Tests for admin-only flaw mapping endpoints."""
++
++from app.extensions import db
++from app.models import FlawMapping, Firmware, User
++from app.security import generate_access_token
++
++SAMPLE_FLAW = {
++    "name": "Telnet exposed on port 23",
++    "etsi_provision": "5.1-1",
++    "mitre_attack": "T1078.001",
++    "description": "Default credentials allow remote shell access",
++    "firmware_location": "/etc/init.d/telnetd",
++}
++
++
++def _auth(role="admin"):
++    user = User(
++        email=f"{role}@example.com",
++        password_hash="x",
++        name=role,
++        role=role,
++    )
++    db.session.add(user)
++    db.session.commit()
++
++    return {
++        "Authorization": f"Bearer {generate_access_token(user)}",
++    }
++
++
++def _make_firmware(version="1.0.0"):
++    firmware = Firmware(
++        version=version,
++        filename=f"firmware-{version}.bin",
++    )
++    db.session.add(firmware)
++    db.session.commit()
++    return firmware
++
++
++def test_admin_can_create_flaw_for_firmware(client):
++    firmware = _make_firmware()
++
++    resp = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 201
++    data = resp.get_json()
++    assert data["name"] == SAMPLE_FLAW["name"]
++    assert data["etsi_provision"] == SAMPLE_FLAW["etsi_provision"]
++    assert data["mitre_attack"] == SAMPLE_FLAW["mitre_attack"]
++    assert data["description"] == SAMPLE_FLAW["description"]
++    assert data["firmware_location"] == SAMPLE_FLAW["firmware_location"]
++    assert data["id"] is not None
++
++    db.session.refresh(firmware)
++    assert len(firmware.flaws) == 1
++    assert firmware.flaws[0].id == data["id"]
++
++
++def test_admin_can_list_flaws_for_firmware(client):
++    firmware = _make_firmware()
++    headers = _auth("admin")
++
++    create_resp = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=headers,
++    )
++    assert create_resp.status_code == 201
++
++    resp = client.get(
++        f"/api/firmware/{firmware.id}/flaws",
++        headers=headers,
++    )
++
++    assert resp.status_code == 200
++    data = resp.get_json()
++    assert len(data) == 1
++    assert data[0]["etsi_provision"] == "5.1-1"
++
++
++def test_admin_can_get_single_flaw(client):
++    firmware = _make_firmware()
++    headers = _auth("admin")
++
++    created = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=headers,
++    ).get_json()
++
++    resp = client.get(f"/api/flaws/{created['id']}", headers=headers)
++
++    assert resp.status_code == 200
++    assert resp.get_json()["id"] == created["id"]
++
++
++def test_admin_can_update_flaw(client):
++    firmware = _make_firmware()
++    headers = _auth("admin")
++
++    created = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=headers,
++    ).get_json()
++
++    resp = client.patch(
++        f"/api/flaws/{created['id']}",
++        json={"description": "Updated description", "mitre_attack": "T1110"},
++        headers=headers,
++    )
++
++    assert resp.status_code == 200
++    data = resp.get_json()
++    assert data["description"] == "Updated description"
++    assert data["mitre_attack"] == "T1110"
++    assert data["etsi_provision"] == "5.1-1"
++
++
++def test_admin_can_delete_flaw(client):
++    firmware = _make_firmware()
++    headers = _auth("admin")
++
++    created = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=headers,
++    ).get_json()
++
++    resp = client.delete(f"/api/flaws/{created['id']}", headers=headers)
++
++    assert resp.status_code == 204
++    assert db.session.get(FlawMapping, created["id"]) is None
++
++    db.session.refresh(firmware)
++    assert firmware.flaws == []
++
++
++def test_create_requires_required_fields(client):
++    firmware = _make_firmware()
++
++    resp = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json={"name": "Missing fields"},
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 400
++    errors = resp.get_json()["errors"]
++    assert "etsi_provision" in errors
++    assert "description" in errors
++
++
++def test_create_for_unknown_firmware_returns_404(client):
++    resp = client.post(
++        "/api/firmware/999/flaws",
++        json=SAMPLE_FLAW,
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 404
++
++
++def test_list_for_unknown_firmware_returns_404(client):
++    resp = client.get(
++        "/api/firmware/999/flaws",
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 404
++
++
++def test_get_unknown_flaw_returns_404(client):
++    resp = client.get(
++        "/api/flaws/999",
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 404
++
++
++def test_update_unknown_flaw_returns_404(client):
++    resp = client.patch(
++        "/api/flaws/999",
++        json={"description": "Nope"},
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 404
++
++
++def test_delete_unknown_flaw_returns_404(client):
++    resp = client.delete(
++        "/api/flaws/999",
++        headers=_auth("admin"),
++    )
++
++    assert resp.status_code == 404
++
++
++def test_evaluator_cannot_create_flaw(client):
++    firmware = _make_firmware()
++
++    resp = client.post(
++        f"/api/firmware/{firmware.id}/flaws",
++        json=SAMPLE_FLAW,
++        headers=_auth("evaluator"),
++    )
++
++    assert resp.status_code == 403
++
++
++def test_evaluator_cannot_list_flaws(client):
++    firmware = _make_firmware()
++
++    resp = client.get(
++        f"/api/firmware/{firmware.id}/flaws",
++        headers=_auth("evaluator"),
++    )
++
++    assert resp.status_code == 403
++
++
++def test_evaluator_cannot_get_flaw(client):
++    resp = client.get(
++        "/api/flaws/1",
++        headers=_auth("evaluator"),
++    )
++
++    assert resp.status_code == 403
++
++
++def test_evaluator_cannot_update_flaw(client):
++    resp = client.patch(
++        "/api/flaws/1",
++        json={"description": "Nope"},
++        headers=_auth("evaluator"),
++    )
++
++    assert resp.status_code == 403
++
++
++def test_evaluator_cannot_delete_flaw(client):
++    resp = client.delete(
++        "/api/flaws/1",
++        headers=_auth("evaluator"),
++    )
++
++    assert resp.status_code == 403
++
++
++def test_flaw_routes_require_authentication(client):
++    firmware = _make_firmware()
++
++    assert client.post(f"/api/firmware/{firmware.id}/flaws", json=SAMPLE_FLAW).status_code == 401
++    assert client.get(f"/api/firmware/{firmware.id}/flaws").status_code == 401
++    assert client.get("/api/flaws/1").status_code == 401
++    assert client.patch("/api/flaws/1", json={"description": "Nope"}).status_code == 401
++    assert client.delete("/api/flaws/1").status_code == 401
+diff --git a/docs/known-gaps.md b/docs/known-gaps.md
+index 6ede2eb..085d563 100644
+--- a/docs/known-gaps.md
++++ b/docs/known-gaps.md
+@@ -3,22 +3,14 @@
+ Tracking backend work needed to fully satisfy tickets that were implemented
+ frontend-first against the Figma designs.
+ 
+-## W15CDONUT-29 — Admin Panel (Firmware Upload)
++## W15CDONUT-17 — Flaw Mapping Service (ETSI + MITRE tagging)
+ 
+-`frontend/src/pages/Admin.jsx` collects ETSI EN 303 645 provision(s) and
+-MITRE ATT&CK technique(s) in the upload form, but they are **not sent** to
+-the backend.
++**Backend:** admin-only CRUD endpoints under `/api/firmware/{id}/flaws` and
++`/api/flaws/{id}` (see `backend/app/api/flaws.py`).
+ 
+-- `POST /api/firmware` (`backend/app/api/firmware.py`) only accepts `file`,
+-  `version`, `release_notes`. It does not accept flaw-tagging fields.
+-- The `FlawMapping` model (`backend/app/models/flaw.py`) already has
+-  `etsi_provision` and `mitre_attack` columns and a `firmware_flaws`
+-  many-to-many join to `Firmware`, but no API route creates or links
+-  `FlawMapping` rows.
+-
+-**Needed:** extend `POST /api/firmware` (or add a new endpoint) to create
+-`FlawMapping` record(s) from the submitted tags and link them to the
+-uploaded firmware via `firmware_flaws`.
++**Frontend:** `frontend/src/pages/Admin.jsx` creates flaw mappings after a
++successful firmware upload. Comma-separated ETSI provisions create one mapping
++each; MITRE techniques are paired by order with the corresponding provision.
+ 
+ ## W15CDONUT-7 — History Firmware Download Page
+ 
+diff --git a/frontend/src/pages/Admin.jsx b/frontend/src/pages/Admin.jsx
+index a8df501..ab9149e 100644
+--- a/frontend/src/pages/Admin.jsx
++++ b/frontend/src/pages/Admin.jsx
+@@ -4,6 +4,64 @@ import Button from "../components/Button";
+ 
+ const API_BASE = "http://localhost:5050";
+ 
++function parseCommaSeparated(value) {
++  return value
++    .split(",")
++    .map((item) => item.trim())
++    .filter(Boolean);
++}
++
++function buildFlawMappings({ version, etsiProvisions, mitreTechniques, releaseNotes }) {
++  const provisions = parseCommaSeparated(etsiProvisions);
++  if (provisions.length === 0) {
++    return [];
++  }
++
++  const techniques = parseCommaSeparated(mitreTechniques);
++  const notes = releaseNotes.trim();
++
++  return provisions.map((etsiProvision, index) => {
++    const mitreAttack = techniques[index] ?? null;
++    const mitreLabel = mitreAttack ? `, MITRE ${mitreAttack}` : "";
++
++    return {
++      name: `${version} — ETSI ${etsiProvision}`,
++      etsi_provision: etsiProvision,
++      mitre_attack: mitreAttack,
++      description: notes
++        ? notes
++        : `Flaw mapping for firmware ${version} (ETSI ${etsiProvision}${mitreLabel}).`,
++    };
++  });
++}
++
++async function createFlawMappings(firmwareId, mappings, token) {
++  const failures = [];
++
++  for (const mapping of mappings) {
++    const res = await fetch(`${API_BASE}/api/firmware/${firmwareId}/flaws`, {
++      method: "POST",
++      headers: {
++        Authorization: `Bearer ${token}`,
++        "Content-Type": "application/json",
++      },
++      body: JSON.stringify(mapping),
++    });
++
++    if (!res.ok) {
++      const data = await res.json();
++      failures.push(
++        data.error ||
++          data.errors?.etsi_provision ||
++          data.errors?.description ||
++          `Failed to tag ${mapping.etsi_provision}`,
++      );
++    }
++  }
++
++  return failures;
++}
++
+ function Admin() {
+   const [version, setVersion] = useState("");
+   const [releaseNotes, setReleaseNotes] = useState("");
+@@ -57,7 +115,30 @@ function Admin() {
+         return;
+       }
+ 
+-      setSuccess(`Firmware ${data.version} uploaded successfully.`);
++      const flawMappings = buildFlawMappings({
++        version: data.version,
++        etsiProvisions,
++        mitreTechniques,
++        releaseNotes,
++      });
++
++      if (flawMappings.length > 0) {
++        const flawFailures = await createFlawMappings(data.id, flawMappings, token);
++
++        if (flawFailures.length > 0) {
++          setError(
++            `Firmware ${data.version} uploaded, but ${flawFailures.length} flaw tag(s) failed: ${flawFailures.join("; ")}`,
++          );
++          return;
++        }
++
++        setSuccess(
++          `Firmware ${data.version} uploaded with ${flawMappings.length} flaw tag(s).`,
++        );
++      } else {
++        setSuccess(`Firmware ${data.version} uploaded successfully.`);
++      }
++
+       setVersion("");
+       setReleaseNotes("");
+       setEtsiProvisions("");
+@@ -158,14 +239,14 @@ function Admin() {
+           label="ETSI EN 303 645 Provision(s)"
+           value={etsiProvisions}
+           onChange={(e) => setEtsiProvisions(e.target.value)}
+-          placeholder="Enter ETSI EN 303 645 provision(s)..."
++          placeholder="e.g. 5.1-1, 5.2-3"
+         />
+ 
+         <Input
+           label="MITRE ATT&CK Technique(s)"
+           value={mitreTechniques}
+           onChange={(e) => setMitreTechniques(e.target.value)}
+-          placeholder="Enter MITRE ATT&CK technique(s)..."
++          placeholder="e.g. T1078.001, T1110 (paired by order with ETSI provisions)"
+         />
+ 
+         <Button

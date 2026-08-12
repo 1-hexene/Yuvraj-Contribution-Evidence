@@ -1,0 +1,34 @@
+b7b6f75574afc1078679c1ba7aaa197a809eda51 | 2026-08-11 | fix(docs): load Swagger standalone preset
+011e924d99d7ca63940ddc5a6c8b4ad23319786c | 2026-08-05 | style(ui): adjust upload helper text size
+9e4914c729b17514fb15f40ed3a15cdbdd606382 | 2026-08-04 | test(ui): stabilize evaluator E2E login setup
+271bfc007edacb2a1214fb3ccf9e13f469e4147d | 2026-08-04 | test(ui): align E2E expectations with dashboard polish
+c8a67bc6ab2a691eb0d7b9e7fc56c09b5465799f | 2026-08-04 | test(ui): cover dashboard and documentation flows
+abdada08b2ae4527b493367f0a56f54bf445e5f8 | 2026-08-04 | feat(ui): add dashboard verification panels
+2cf6e6d24b2d34419c5ef36607cd24c4caaf92d6 | 2026-08-04 | feat(ui): polish dashboard rows
+96c2aeb64702249a8458225c05b732061c17572c | 2026-08-04 | feat(ui): add dashboard hero card
+4813062471179dc1ebc3c0ea66c6faf79e0f9922 | 2026-08-04 | feat(ui): add dashboard verifier logic
+45e5ad93f4ec50464f539244b4ef066edc1fc5de | 2026-08-04 | feat(ui): polish documentation search
+a62b3250b363eeafae89064b32600162320772fc | 2026-08-04 | refactor(ui): prepare documentation state handling
+2ffa3cf44a95ce7a490d1ddc2ded2324825b62a6 | 2026-08-04 | feat(ui): polish download history
+7bca5e90e33884816072c0026ea42a7cfc7ef192 | 2026-08-04 | feat(ui): polish admin upload forms
+ba77f2be914698c7cea03d21576d0e5c53044a6f | 2026-08-04 | feat(ui): polish firmware detail page
+923555f0e6b36155d5fa7607ff5512d027a716eb | 2026-08-04 | feat(ui): polish shell controls
+c395d7452993c358fe39545b2fa79d38b402ad66 | 2026-08-04 | feat(ui): polish auth screens
+0f70ffb7b381e268f4e09b78e6cfccb4af04ba28 | 2026-08-04 | feat(ui): add dark theme foundations
+0f4f385b47f1a3dbb87408571bbdf82c93a06e01 | 2026-08-04 | docs(api): document /docs usage in backend README
+fec946c1ecdbddb4d4ec7f46ace0189f18b3539c | 2026-08-04 | test(docs): add OpenAPI sync tests and PyYAML dev dependency
+b7fa5ac48c2f952e6e3bdc169de89f30753ce3a9 | 2026-08-04 | docs(api): register docs blueprint in application factory
+6bd9c0be5dae2cecc0a635ade698863eb34c11b1 | 2026-08-04 | docs(api): add Swagger UI blueprint at /docs
+7c08d0db14014a0512e75ca0ac40a4354705b103 | 2026-08-04 | docs(api): add OPENAPI_ENABLED config for non-prod docs
+983e4cb3d41772c960130456f508f73544a6b366 | 2026-08-04 | docs(api): add route registry for OpenAPI sync tests
+41aacee53156ff08ab57ef35793fb386f0a53998 | 2026-08-04 | docs(api): add OpenAPI downloads and flaw mapping endpoints
+d8b66d758fe4ba6d47f6e84e300aa103b8803055 | 2026-08-04 | docs(api): add OpenAPI document endpoints and schemas
+d1a1bd8ef09f171cc551c94979daf84d90397b3d | 2026-08-04 | docs(api): add OpenAPI firmware OTA and download endpoints
+9614a41b860f948856c31ac2c431c4d885d5e29a | 2026-08-04 | docs(api): add OpenAPI firmware publish lifecycle endpoints
+6ffa8ae4e63655461e63bae2046013aac5547905 | 2026-08-04 | docs(api): add OpenAPI firmware get and delete endpoints
+0a6a503926130117cea6cdd0e6736fb8846d3a7f | 2026-08-04 | docs(api): add OpenAPI firmware list and upload endpoints
+f6c727bf70aec8b641551b2969b65df07ee3b819 | 2026-08-03 | docs(api): add OpenAPI spec stage 1 — health and auth
+020facc5d0ceb177e0b1d6b14d5c52d17709ed2c | 2026-07-22 | Fix admin E2E test for renamed firmware management page.
+7b9d54f1cfac19a6e138104022cbeb9458d887a2 | 2026-07-22 | Add firmware version lifecycle management (W15CDONUT-19).
+7652ca320db525a7bcd344a92275e9ae108cfc54 | 2026-07-22 | Add Playwright E2E tests and frontend CI for critical evaluator flows.
+d1eb224bc5c8f032ab976512d0e45b47f1ac09d7 | 2026-07-21 | Add admin flaw-mapping API and wire Admin upload tagging.

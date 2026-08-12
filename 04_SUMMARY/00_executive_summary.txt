@@ -1,0 +1,231 @@
+YUVRAJ CONTRIBUTION EXECUTIVE SUMMARY
+=====================================
+
+KEY FINDINGS
+------------
+
+1. RAW COMMIT COUNT VS UNIQUE WORK
+
+The audited main history contains 47 Yuvraj-authored non-merge commits.
+
+Stable patch analysis identifies:
+- 34 unique logical patches
+- 13 exact duplicate patch groups
+- 26 of the 47 raw commits belong to duplicate groups
+- After counting each equivalent patch once, 13 redundant commit entries are removed, reducing 47 raw commits to 34 unique stable patches.
+
+Raw line changes:
+- 5844 additions
+- 956 deletions
+
+After exact patch deduplication:
+- 4615 additions
+- 945 deletions
+
+The raw 47-commit count therefore should not be interpreted as 47 distinct
+implemented changes.
+
+
+2. CONTRIBUTION COMPOSITION
+
+Of the 4615 deduplicated additions:
+
+Documentation / OpenAPI:
+- 1130 additions
+- 24.5%
+
+Testing / CI:
+- 805 additions
+- 17.4%
+
+Polish / refactor:
+- 803 additions
+- 17.4%
+
+Frontend feature / UI development:
+- 768 additions
+- 16.6%
+
+Core feature / feature extension:
+- 1109 additions
+- 24.0%
+
+Documentation/OpenAPI + Testing/CI + Polish/refactor:
+
+2738 / 4615 = 59.3%
+
+Including frontend feature/UI development:
+
+3506 / 4615 = 76.0%
+
+These categories represent legitimate engineering work, but they should not
+be treated as equivalent to independent implementation of new core product
+functionality.
+
+
+3. TIMING CONCENTRATION
+
+Across the 34 unique logical patches:
+
+- 27 of 34 (79.4%) have an author date of 4 August 2026.
+- 29 of 34 (85.3%) have author dates between 3 and 5 August 2026.
+- Only 4 of 34 have author dates in July.
+
+A block of 29 unique commits also has a committer date of 5 August 2026, with
+many sharing the same committer timestamp.
+
+Git timestamps are reported descriptively only. They are not used by
+themselves to infer when the underlying work was performed.
+
+
+4. FEATURE-LABELLED CONTRIBUTIONS BUILT ON PRE-EXISTING WORK
+
+Several larger feature-labelled contributions extend functionality or feature
+foundations that already existed in the repository.
+
+CASE A — FIRMWARE LIFECYCLE MANAGEMENT
+Strongest provenance case.
+
+Later Yuvraj commit:
+7b9d54f — Add firmware version lifecycle management (W15CDONUT-19).
+
+Relevant earlier implementation:
+
+f8305b22 — Qiushi Liang — 2026-07-11
+Already implemented:
+- firmware publishing
+- status="published"
+- published_at handling
+- is_current handling
+- clearing the previous current version
+- unpublishing back to draft
+
+a73da999 — Qiushi Liang — 2026-07-13
+Already implemented:
+- GET /api/firmware/update-manifest
+- selection of status="published" and is_current=True
+- current firmware version/checksum/published_at/download metadata
+
+Finding:
+The repository already contained a functioning firmware lifecycle foundation
+before 7b9d54f. The Yuvraj commit substantially extended and integrated this
+implementation rather than introducing firmware lifecycle management from
+scratch.
+
+
+CASE B — FLAW MAPPING
+
+Later Yuvraj commit:
+d1eb224 — Add admin flaw-mapping API and wire Admin upload tagging.
+
+Relevant earlier implementation / specification:
+
+27b327fd — Wen Ma — 2026-07-15
+
+Before d1eb224, repository documentation recorded that:
+- Admin.jsx already collected ETSI and MITRE tags
+- the FlawMapping model already existed
+- etsi_provision and mitre_attack fields already existed
+- the firmware_flaws many-to-many relationship already existed
+- the missing work was the backend/API creation and linking layer
+
+Finding:
+d1eb224 contains substantial new backend/API implementation, but it completed
+the missing backend layer of an already designed and partially implemented
+feature foundation rather than originating the complete flaw-mapping feature.
+
+
+CASE C — DASHBOARD VERIFIER / UPDATE-CHECK UI
+
+Later Yuvraj commit:
+4813062 — feat(ui): add dashboard verifier logic
+
+Immediately before this commit, parent-state Dashboard.jsx line provenance was:
+- Wen Ma: 296 lines
+- Qiushi Liang: 86 lines
+- Yuvraj Chhabra: 4 lines
+
+Earlier backend commit:
+a73da999 — Qiushi Liang — 2026-07-13
+
+Already implemented:
+- firmware update-manifest backend capability
+
+Finding:
+4813062 added genuine new frontend verifier/update-check logic, but the work
+was built on an existing Dashboard and existing backend update capability
+rather than introducing a new end-to-end verifier/update system from scratch.
+
+
+5. IDENTIFIABLE SUBSTANTIVE CONTRIBUTIONS
+
+The audit also supports genuine substantive work by Yuvraj, including:
+- a new flaw-mapping API module and dedicated tests
+- substantial sequential Dashboard frontend development
+- six new reusable UI components and dark-theme infrastructure
+- Playwright / E2E / CI work
+- OpenAPI / Swagger documentation tooling
+
+
+6. SINGLE-FILE COMMIT SLICING & COMMIT INFLATION ANALYSIS
+
+Analysis of commit structures and timestamps shows strong evidence of commit count inflation:
+- 36 of 47 raw commits (76.6%) and 24 of 34 unique patches (70.6%) modified only 1 file.
+- Second-level micro-commit batching: e.g. 4 separate commits modifying Dashboard.jsx within 30 seconds on 4 August at 19:45; 5 single-file commits for Swagger UI setup in under 1 minute at 15:31.
+- Document slicing: openapi.yaml was split into 7 separate logical commits.
+
+While the underlying code changes represent legitimate engineering work, the systematic slicing of changes into single-file micro-commits created seconds apart indicates intentional commit count inflation (刷 Commit).
+
+
+OVERALL FINDING
+---------------
+
+The repository history supports real and identifiable contributions by Yuvraj.
+
+At the same time, the evidence shows that:
+- 47 raw non-merge commits represent 34 unique logical patches;
+- 13 exact duplicate patch groups are present;
+- 76.6% of raw commits (36 of 47) modified only a single file, with evidence of second-level micro-commit slicing;
+- 59.3% of deduplicated additions are documentation/OpenAPI, testing/CI,
+  or polish/refactor;
+- 76.0% fall into those categories plus frontend/UI development;
+- 79.4% of unique patches have an author date of 4 August 2026;
+- 85.3% have author dates between 3 and 5 August 2026;
+- and several larger feature-labelled contributions extend functionality or
+  feature foundations that were already present in the repository.
+
+Contribution should therefore be evaluated using the nature, originality,
+provenance and technical substance of the implemented work rather than raw
+commit count or raw line totals alone.
+
+
+AUDIT BASIS
+-----------
+
+Repository:
+unsw-cse-comp99-3900/capstone-project-26t2-9900-w15c-donut
+
+Audited main snapshot:
+e838f1a2d9cce1f461219845041ea31dd57fa5c8
+
+Contributor identity:
+GitHub account: YUV3571
+Git author email: 48411485+YUV3571@users.noreply.github.com
+
+Method:
+- only commits reachable from the audited main snapshot are included;
+- merge commits are excluded from line-change totals;
+- exact patch equivalence is identified using git patch-id --stable;
+- exact duplicate patches are counted once in deduplicated logical totals;
+- contribution categories are analytical classifications based on primary
+  patch purpose and files changed;
+- parent-state blame is used only to describe code already present before
+  selected commits.
+
+Detailed provenance and direct verification commands are available in:
+03_PROVENANCE/06_existing_feature_provenance_cases.txt
+03_PROVENANCE/07_provenance_verification_index.txt
+
+This review concerns Git-visible repository provenance only. It does not
+attempt to establish contributor intent, hours worked, or work performed
+outside Git.

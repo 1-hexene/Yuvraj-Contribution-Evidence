@@ -1,0 +1,39 @@
+======================================================================
+COMMIT: d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+SUBJECT: Add admin flaw-mapping API and wire Admin upload tagging.
+PARENT: ede592b2bd4781f56ca7d2e236aae8f91b89829b
+
+--- NEW FILES ---
+backend/app/api/flaws.py
+backend/tests/test_flaw_mappings.py
+
+--- MODIFIED EXISTING FILES ---
+backend/README.md
+backend/app/api/__init__.py
+docs/known-gaps.md
+frontend/src/pages/Admin.jsx
+
+--- DELETED FILES ---
+
+======================================================================
+COMMIT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+SUBJECT: Add firmware version lifecycle management (W15CDONUT-19).
+PARENT: 84a113e1340dc1baf1c8a2fd1a3c50e5641e9ec8
+
+--- NEW FILES ---
+backend/tests/test_firmware_status.py
+
+--- MODIFIED EXISTING FILES ---
+backend/README.md
+backend/app/api/firmware.py
+backend/seed.py
+backend/tests/test_download_logging.py
+backend/tests/test_firmware_list_download.py
+backend/tests/test_firmware_publish.py
+firmware/FIRMWARE_UPDATE_WORKFLOW.md
+frontend/README.md
+frontend/src/pages/Admin.jsx
+frontend/src/pages/FirmwareDetail.jsx
+
+--- DELETED FILES ---
+

@@ -1,0 +1,79 @@
+======================================================================
+COMMIT: d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+DATE: 2026-07-21 17:22:51 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Add admin flaw-mapping API and wire Admin upload tagging.
+PARENT: ede592b2bd4781f56ca7d2e236aae8f91b89829b
+
+--- STAT ---
+ backend/README.md                   |  22 +++
+ backend/app/api/__init__.py         |   1 +
+ backend/app/api/flaws.py            | 128 +++++++++++++++++
+ backend/tests/test_flaw_mappings.py | 264 ++++++++++++++++++++++++++++++++++++
+ docs/known-gaps.md                  |  20 +--
+ frontend/src/pages/Admin.jsx        |  87 +++++++++++-
+ 6 files changed, 505 insertions(+), 17 deletions(-)
+
+--- NAME STATUS ---
+M	backend/README.md
+M	backend/app/api/__init__.py
+A	backend/app/api/flaws.py
+A	backend/tests/test_flaw_mappings.py
+M	docs/known-gaps.md
+M	frontend/src/pages/Admin.jsx
+
+--- NUMSTAT ---
+22	0	backend/README.md
+1	0	backend/app/api/__init__.py
+128	0	backend/app/api/flaws.py
+264	0	backend/tests/test_flaw_mappings.py
+6	14	docs/known-gaps.md
+84	3	frontend/src/pages/Admin.jsx
+
+======================================================================
+COMMIT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+DATE: 2026-07-22 02:07:27 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Add firmware version lifecycle management (W15CDONUT-19).
+PARENT: 84a113e1340dc1baf1c8a2fd1a3c50e5641e9ec8
+
+--- STAT ---
+ backend/README.md                            |  39 ++++-
+ backend/app/api/firmware.py                  |  63 +++++++-
+ backend/seed.py                              |  26 +++-
+ backend/tests/test_download_logging.py       |  16 +-
+ backend/tests/test_firmware_list_download.py |  29 +++-
+ backend/tests/test_firmware_publish.py       |   2 +-
+ backend/tests/test_firmware_status.py        | 221 +++++++++++++++++++++++++++
+ firmware/FIRMWARE_UPDATE_WORKFLOW.md         |  44 ++++--
+ frontend/README.md                           |   6 +-
+ frontend/src/pages/Admin.jsx                 | 188 ++++++++++++++++++++++-
+ frontend/src/pages/FirmwareDetail.jsx        |   6 +-
+ 11 files changed, 604 insertions(+), 36 deletions(-)
+
+--- NAME STATUS ---
+M	backend/README.md
+M	backend/app/api/firmware.py
+M	backend/seed.py
+M	backend/tests/test_download_logging.py
+M	backend/tests/test_firmware_list_download.py
+M	backend/tests/test_firmware_publish.py
+A	backend/tests/test_firmware_status.py
+M	firmware/FIRMWARE_UPDATE_WORKFLOW.md
+M	frontend/README.md
+M	frontend/src/pages/Admin.jsx
+M	frontend/src/pages/FirmwareDetail.jsx
+
+--- NUMSTAT ---
+33	6	backend/README.md
+57	6	backend/app/api/firmware.py
+24	2	backend/seed.py
+15	1	backend/tests/test_download_logging.py
+26	3	backend/tests/test_firmware_list_download.py
+1	1	backend/tests/test_firmware_publish.py
+221	0	backend/tests/test_firmware_status.py
+35	9	firmware/FIRMWARE_UPDATE_WORKFLOW.md
+5	1	frontend/README.md
+185	3	frontend/src/pages/Admin.jsx
+2	4	frontend/src/pages/FirmwareDetail.jsx
+

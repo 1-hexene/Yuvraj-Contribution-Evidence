@@ -1,0 +1,34 @@
+b7b6f75 | 2026-08-11 00:20:54 +1000 | 2026-08-11 00:20:54 +1000 | fix(docs): load Swagger standalone preset
+011e924 | 2026-08-05 11:29:02 +1000 | 2026-08-05 14:07:25 +1000 | style(ui): adjust upload helper text size
+9e4914c | 2026-08-04 23:34:45 +1000 | 2026-08-05 14:07:25 +1000 | test(ui): stabilize evaluator E2E login setup
+271bfc0 | 2026-08-04 23:27:51 +1000 | 2026-08-05 14:07:25 +1000 | test(ui): align E2E expectations with dashboard polish
+c8a67bc | 2026-08-04 19:46:04 +1000 | 2026-08-05 14:07:25 +1000 | test(ui): cover dashboard and documentation flows
+abdada0 | 2026-08-04 19:45:47 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): add dashboard verification panels
+2cf6e6d | 2026-08-04 19:45:42 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish dashboard rows
+96c2aeb | 2026-08-04 19:45:31 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): add dashboard hero card
+4813062 | 2026-08-04 19:45:17 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): add dashboard verifier logic
+45e5ad9 | 2026-08-04 19:44:36 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish documentation search
+a62b325 | 2026-08-04 19:44:31 +1000 | 2026-08-05 14:07:25 +1000 | refactor(ui): prepare documentation state handling
+2ffa3cf | 2026-08-04 19:42:47 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish download history
+7bca5e9 | 2026-08-04 19:42:42 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish admin upload forms
+ba77f2b | 2026-08-04 19:42:28 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish firmware detail page
+923555f | 2026-08-04 19:42:23 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish shell controls
+c395d74 | 2026-08-04 19:42:13 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): polish auth screens
+0f70ffb | 2026-08-04 19:42:08 +1000 | 2026-08-05 14:07:25 +1000 | feat(ui): add dark theme foundations
+0f4f385 | 2026-08-04 15:32:09 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): document /docs usage in backend README
+fec946c | 2026-08-04 15:32:09 +1000 | 2026-08-05 14:07:25 +1000 | test(docs): add OpenAPI sync tests and PyYAML dev dependency
+b7fa5ac | 2026-08-04 15:32:09 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): register docs blueprint in application factory
+6bd9c0b | 2026-08-04 15:31:49 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add Swagger UI blueprint at /docs
+7c08d0d | 2026-08-04 15:31:28 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OPENAPI_ENABLED config for non-prod docs
+983e4cb | 2026-08-04 15:31:05 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add route registry for OpenAPI sync tests
+41aacee | 2026-08-04 15:30:33 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI downloads and flaw mapping endpoints
+d8b66d7 | 2026-08-04 15:29:50 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI document endpoints and schemas
+d1a1bd8 | 2026-08-04 14:12:29 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI firmware OTA and download endpoints
+9614a41 | 2026-08-04 14:11:54 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI firmware publish lifecycle endpoints
+6ffa8ae | 2026-08-04 00:17:35 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI firmware get and delete endpoints
+0a6a503 | 2026-08-04 00:16:15 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI firmware list and upload endpoints
+f6c727b | 2026-08-03 22:43:12 +1000 | 2026-08-05 14:07:25 +1000 | docs(api): add OpenAPI spec stage 1 — health and auth
+020facc | 2026-07-22 02:14:38 +1000 | 2026-07-22 02:14:38 +1000 | Fix admin E2E test for renamed firmware management page.
+7b9d54f | 2026-07-22 02:07:27 +1000 | 2026-07-22 02:07:27 +1000 | Add firmware version lifecycle management (W15CDONUT-19).
+7652ca3 | 2026-07-22 00:23:52 +1000 | 2026-07-22 00:23:52 +1000 | Add Playwright E2E tests and frontend CI for critical evaluator flows.
+d1eb224 | 2026-07-21 17:22:51 +1000 | 2026-07-21 17:22:51 +1000 | Add admin flaw-mapping API and wire Admin upload tagging.

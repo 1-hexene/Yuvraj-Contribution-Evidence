@@ -1,0 +1,35 @@
+YUVRAJ UNIQUE-PATCH TIMING SUMMARY
+==================================
+
+Unique logical patches analysed: 34
+
+Author-date distribution:
+2026-07-21: 1
+2026-07-22: 3
+2026-08-03: 1
+2026-08-04: 27
+2026-08-05: 1
+2026-08-11: 1
+
+Timing concentration:
+- 27 of 34 unique patches (79.4%) have an author date of 4 August 2026.
+- 29 of 34 unique patches (85.3%) have author dates between 3 and 5 August 2026.
+- 4 of 34 unique patches (11.8%) have author dates in July.
+
+Committer-date distribution:
+2026-07-21: 1
+2026-07-22: 3
+2026-08-05: 29
+2026-08-11: 1
+
+Git-history observation:
+A block of 29 unique commits has a committer date of 5 August 2026. Many of
+these commits share the exact committer timestamp 2026-08-05 14:07:25 +1000,
+while retaining different author timestamps from 3–5 August.
+
+Interpretation note:
+Author dates and committer dates represent different Git metadata. Rebase,
+cherry-pick, history rewriting, or related Git operations can alter committer
+dates while retaining author dates. The timing data is therefore reported
+descriptively and is not used by itself to infer when the underlying work was
+performed.

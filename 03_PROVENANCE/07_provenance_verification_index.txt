@@ -1,0 +1,167 @@
+PROVENANCE VERIFICATION INDEX
+=============================
+
+CASE 1 — FIRMWARE LIFECYCLE MANAGEMENT
+--------------------------------------
+
+Later Yuvraj commit:
+7b9d54f1cfac19a6e138104022cbeb9458d887a2
+Yuvraj Chhabra
+2026-07-22
+Add firmware version lifecycle management (W15CDONUT-19).
+
+Earlier implementation:
+
+f8305b22
+Qiushi Liang
+2026-07-11
+
+Relevant file:
+backend/app/api/firmware.py
+
+Relevant pre-existing functions / behaviour:
+- publish_firmware()
+- firmware.status = "published"
+- firmware.published_at
+- firmware.is_current = True
+- clearing is_current from other firmware versions
+- unpublish_firmware()
+- returning firmware to draft
+
+Verification:
+git show f8305b22 -- backend/app/api/firmware.py
+
+
+a73da999
+Qiushi Liang
+2026-07-13
+
+Relevant file:
+backend/app/api/firmware.py
+
+Relevant pre-existing function:
+get_firmware_update_manifest()
+
+Relevant behaviour:
+- GET /api/firmware/update-manifest
+- queries status="published"
+- queries is_current=True
+- returns current firmware metadata including published_at and checksum
+
+Verification:
+git show a73da999 -- backend/app/api/firmware.py
+
+
+CASE 2 — FLAW MAPPING
+---------------------
+
+Later Yuvraj commit:
+d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+Yuvraj Chhabra
+2026-07-21
+Add admin flaw-mapping API and wire Admin upload tagging.
+
+Earlier implementation / specification:
+
+27b327fd
+Wen Ma
+2026-07-15
+
+Relevant file:
+docs/known-gaps.md
+
+Documented pre-existing state:
+- Admin.jsx already collected ETSI EN 303 645 provisions
+- Admin.jsx already collected MITRE ATT&CK techniques
+- FlawMapping model already existed
+- etsi_provision field already existed
+- mitre_attack field already existed
+- firmware_flaws many-to-many relation already existed
+- missing work was explicitly identified as backend/API creation/linking
+
+Verification:
+git show 27b327fd -- docs/known-gaps.md
+
+Additional files to inspect in the parent of d1eb224:
+- frontend/src/pages/Admin.jsx
+- backend/app/models/flaw.py
+
+Verification:
+git show d1eb224^:frontend/src/pages/Admin.jsx
+git show d1eb224^:backend/app/models/flaw.py
+
+
+CASE 3 — DASHBOARD VERIFIER / UPDATE-CHECK UI
+---------------------------------------------
+
+Later Yuvraj commit:
+4813062471179dc1ebc3c0ea66c6faf79e0f9922
+Yuvraj Chhabra
+2026-08-04
+feat(ui): add dashboard verifier logic
+
+Earlier frontend implementation:
+
+5babd695
+Wen Ma
+
+3009f460
+Wen Ma
+
+4def7625
+Wen Ma
+
+4b862e9e
+Wen Ma
+
+41058006
+Wen Ma
+
+e1ba382c
+Wen Ma
+
+571b3891
+Wen Ma
+
+Relevant file:
+frontend/src/pages/Dashboard.jsx
+
+Parent-state line provenance before 4813062:
+- Wen Ma: 296 lines
+- Qiushi Liang: 86 lines
+- Yuvraj Chhabra: 4 lines
+
+Verification:
+git blame 4813062^ -- frontend/src/pages/Dashboard.jsx
+
+
+Earlier backend capability:
+
+a73da999
+Qiushi Liang
+2026-07-13
+
+Relevant file:
+backend/app/api/firmware.py
+
+Relevant capability:
+GET /api/firmware/update-manifest
+
+Verification:
+git show a73da999 -- backend/app/api/firmware.py
+
+
+INTERPRETATION
+--------------
+
+Case 1 provides the strongest evidence that a later feature-labelled commit
+extended substantial functionality already present in the repository.
+
+Case 2 shows substantial new backend implementation completing an already
+defined and partially implemented feature foundation.
+
+Case 3 shows genuine new frontend logic implemented on top of an existing
+Dashboard and existing backend update capability.
+
+These references are provided so that each provenance finding can be checked
+directly against the repository history.

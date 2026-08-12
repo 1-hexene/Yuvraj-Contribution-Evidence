@@ -1,0 +1,26 @@
+YUVRAJ CONTRIBUTION EVIDENCE — REPOSITORY SNAPSHOT
+==================================================
+
+Repository:
+https://github.com/unsw-cse-comp99-3900/capstone-project-26t2-9900-w15c-donut.git
+
+Audited main snapshot:
+e838f1a2d9cce1f461219845041ea31dd57fa5c8
+
+Branch:
+main
+
+Repository status:
+## main...origin/main
+
+Snapshot commit:
+commit e838f1a2d9cce1f461219845041ea31dd57fa5c8
+Merge: 2579b11 8e29167
+Author:     Kshitij Deodhar <129458868+KshitijD101-A@users.noreply.github.com>
+AuthorDate: Tue Aug 11 16:30:32 2026 +1000
+Commit:     GitHub <noreply@github.com>
+CommitDate: Tue Aug 11 16:30:32 2026 +1000
+
+    Merge pull request #59 from unsw-cse-comp99-3900/test-coverage-and-admin-e2e
+    
+    Test coverage and admin e2e

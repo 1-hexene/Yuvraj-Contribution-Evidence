@@ -1,0 +1,389 @@
+COMMIT: b7b6f75574afc1078679c1ba7aaa197a809eda51
+DATE: 2026-08-11 00:20:54 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: fix(docs): load Swagger standalone preset
+PARENT: 733ada6c315174c4a0fd3f8404fbdd6be5e34c22
+2	1	backend/app/docs.py
+
+COMMIT: 011e924d99d7ca63940ddc5a6c8b4ad23319786c
+DATE: 2026-08-05 11:29:02 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: style(ui): adjust upload helper text size
+PARENT: 9e4914c729b17514fb15f40ed3a15cdbdd606382
+1	1	frontend/src/pages/Admin.jsx
+
+COMMIT: 9e4914c729b17514fb15f40ed3a15cdbdd606382
+DATE: 2026-08-04 23:34:45 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: test(ui): stabilize evaluator E2E login setup
+PARENT: 271bfc007edacb2a1214fb3ccf9e13f469e4147d
+3	1	frontend/e2e/auth.spec.js
+13	4	frontend/e2e/helpers.js
+
+COMMIT: 271bfc007edacb2a1214fb3ccf9e13f469e4147d
+DATE: 2026-08-04 23:27:51 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: test(ui): align E2E expectations with dashboard polish
+PARENT: c8a67bc6ab2a691eb0d7b9e7fc56c09b5465799f
+5	3	frontend/e2e/auth.spec.js
+1	1	frontend/e2e/firmware.spec.js
+
+COMMIT: c8a67bc6ab2a691eb0d7b9e7fc56c09b5465799f
+DATE: 2026-08-04 19:46:04 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: test(ui): cover dashboard and documentation flows
+PARENT: abdada08b2ae4527b493367f0a56f54bf445e5f8
+0	1	frontend/e2e/auth.spec.js
+51	0	frontend/e2e/documentation.spec.js
+32	1	frontend/e2e/firmware.spec.js
+2	1	frontend/playwright.config.js
+
+COMMIT: abdada08b2ae4527b493367f0a56f54bf445e5f8
+DATE: 2026-08-04 19:45:47 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): add dashboard verification panels
+PARENT: 2cf6e6d24b2d34419c5ef36607cd24c4caaf92d6
+127	28	frontend/src/pages/Dashboard.jsx
+
+COMMIT: 2cf6e6d24b2d34419c5ef36607cd24c4caaf92d6
+DATE: 2026-08-04 19:45:42 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish dashboard rows
+PARENT: 96c2aeb64702249a8458225c05b732061c17572c
+72	117	frontend/src/pages/Dashboard.jsx
+
+COMMIT: 96c2aeb64702249a8458225c05b732061c17572c
+DATE: 2026-08-04 19:45:31 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): add dashboard hero card
+PARENT: 4813062471179dc1ebc3c0ea66c6faf79e0f9922
+251	40	frontend/src/pages/Dashboard.jsx
+
+COMMIT: 4813062471179dc1ebc3c0ea66c6faf79e0f9922
+DATE: 2026-08-04 19:45:17 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): add dashboard verifier logic
+PARENT: 45e5ad93f4ec50464f539244b4ef066edc1fc5de
+125	1	frontend/src/pages/Dashboard.jsx
+
+COMMIT: 45e5ad93f4ec50464f539244b4ef066edc1fc5de
+DATE: 2026-08-04 19:44:36 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish documentation search
+PARENT: a62b3250b363eeafae89064b32600162320772fc
+190	122	frontend/src/pages/Documentation.jsx
+
+COMMIT: a62b3250b363eeafae89064b32600162320772fc
+DATE: 2026-08-04 19:44:31 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: refactor(ui): prepare documentation state handling
+PARENT: 2ffa3cf44a95ce7a490d1ddc2ded2324825b62a6
+15	9	frontend/src/pages/Documentation.jsx
+
+COMMIT: 2ffa3cf44a95ce7a490d1ddc2ded2324825b62a6
+DATE: 2026-08-04 19:42:47 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish download history
+PARENT: 7bca5e90e33884816072c0026ea42a7cfc7ef192
+95	74	frontend/src/pages/DownloadHistory.jsx
+
+COMMIT: 7bca5e90e33884816072c0026ea42a7cfc7ef192
+DATE: 2026-08-04 19:42:42 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish admin upload forms
+PARENT: ba77f2be914698c7cea03d21576d0e5c53044a6f
+159	129	frontend/src/pages/Admin.jsx
+
+COMMIT: ba77f2be914698c7cea03d21576d0e5c53044a6f
+DATE: 2026-08-04 19:42:28 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish firmware detail page
+PARENT: 923555f0e6b36155d5fa7607ff5512d027a716eb
+140	126	frontend/src/pages/FirmwareDetail.jsx
+
+COMMIT: 923555f0e6b36155d5fa7607ff5512d027a716eb
+DATE: 2026-08-04 19:42:23 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish shell controls
+PARENT: c395d7452993c358fe39545b2fa79d38b402ad66
+5	12	frontend/src/components/Button.jsx
+9	8	frontend/src/components/Footer.jsx
+13	7	frontend/src/components/Input.jsx
+35	28	frontend/src/components/Navbar.jsx
+
+COMMIT: c395d7452993c358fe39545b2fa79d38b402ad66
+DATE: 2026-08-04 19:42:13 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): polish auth screens
+PARENT: 0f70ffb7b381e268f4e09b78e6cfccb4af04ba28
+3	10	frontend/src/components/AuthButton.jsx
+11	21	frontend/src/components/AuthField.jsx
+28	32	frontend/src/components/AuthShell.jsx
+13	23	frontend/src/pages/Login.jsx
+14	23	frontend/src/pages/Register.jsx
+
+COMMIT: 0f70ffb7b381e268f4e09b78e6cfccb4af04ba28
+DATE: 2026-08-04 19:42:08 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: feat(ui): add dark theme foundations
+PARENT: d5656df742fc3792e3305f2e8f59f73b00d2b196
+6	0	frontend/index.html
+1	4	frontend/src/App.jsx
+22	0	frontend/src/components/ui/Alert.jsx
+20	0	frontend/src/components/ui/Badge.jsx
+30	0	frontend/src/components/ui/EmptyState.jsx
+22	0	frontend/src/components/ui/ErrorState.jsx
+17	0	frontend/src/components/ui/LoadingState.jsx
+31	0	frontend/src/components/ui/PageHeader.jsx
+97	5	frontend/src/index.css
+19	0	frontend/src/utils/format.js
+
+COMMIT: 0f4f385b47f1a3dbb87408571bbdf82c93a06e01
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): document /docs usage in backend README
+PARENT: fec946c1ecdbddb4d4ec7f46ace0189f18b3539c
+19	0	backend/README.md
+
+COMMIT: fec946c1ecdbddb4d4ec7f46ace0189f18b3539c
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: test(docs): add OpenAPI sync tests and PyYAML dev dependency
+PARENT: b7fa5ac48c2f952e6e3bdc169de89f30753ce3a9
+1	0	backend/requirements-dev.txt
+100	0	backend/tests/test_openapi.py
+
+COMMIT: b7fa5ac48c2f952e6e3bdc169de89f30753ce3a9
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): register docs blueprint in application factory
+PARENT: 6bd9c0be5dae2cecc0a635ade698863eb34c11b1
+5	0	backend/app/__init__.py
+
+COMMIT: 6bd9c0be5dae2cecc0a635ade698863eb34c11b1
+DATE: 2026-08-04 15:31:49 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add Swagger UI blueprint at /docs
+PARENT: 7c08d0db14014a0512e75ca0ac40a4354705b103
+56	0	backend/app/docs.py
+
+COMMIT: 7c08d0db14014a0512e75ca0ac40a4354705b103
+DATE: 2026-08-04 15:31:28 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OPENAPI_ENABLED config for non-prod docs
+PARENT: 983e4cb3d41772c960130456f508f73544a6b366
+8	0	backend/app/config.py
+
+COMMIT: 983e4cb3d41772c960130456f508f73544a6b366
+DATE: 2026-08-04 15:31:05 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add route registry for OpenAPI sync tests
+PARENT: 41aacee53156ff08ab57ef35793fb386f0a53998
+67	0	backend/app/openapi_registry.py
+
+COMMIT: 41aacee53156ff08ab57ef35793fb386f0a53998
+DATE: 2026-08-04 15:30:33 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI downloads and flaw mapping endpoints
+PARENT: d8b66d758fe4ba6d47f6e84e300aa103b8803055
+238	2	backend/openapi/openapi.yaml
+
+COMMIT: d8b66d758fe4ba6d47f6e84e300aa103b8803055
+DATE: 2026-08-04 15:29:50 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI document endpoints and schemas
+PARENT: d1a1bd8ef09f171cc551c94979daf84d90397b3d
+140	2	backend/openapi/openapi.yaml
+
+COMMIT: d1a1bd8ef09f171cc551c94979daf84d90397b3d
+DATE: 2026-08-04 14:12:29 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware OTA and download endpoints
+PARENT: 9614a41b860f948856c31ac2c431c4d885d5e29a
+133	2	backend/openapi/openapi.yaml
+
+COMMIT: 9614a41b860f948856c31ac2c431c4d885d5e29a
+DATE: 2026-08-04 14:11:54 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware publish lifecycle endpoints
+PARENT: 6ffa8ae4e63655461e63bae2046013aac5547905
+75	2	backend/openapi/openapi.yaml
+
+COMMIT: 6ffa8ae4e63655461e63bae2046013aac5547905
+DATE: 2026-08-04 00:17:35 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware get and delete endpoints
+PARENT: 0a6a503926130117cea6cdd0e6736fb8846d3a7f
+49	2	backend/openapi/openapi.yaml
+
+COMMIT: 0a6a503926130117cea6cdd0e6736fb8846d3a7f
+DATE: 2026-08-04 00:16:15 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware list and upload endpoints
+PARENT: f6c727bf70aec8b641551b2969b65df07ee3b819
+117	1	backend/openapi/openapi.yaml
+
+COMMIT: f6c727bf70aec8b641551b2969b65df07ee3b819
+DATE: 2026-08-03 22:43:12 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI spec stage 1 — health and auth
+PARENT: 0b50847df93ba46066adf97d39e0c6fe8e33ef63
+221	0	backend/openapi/openapi.yaml
+
+COMMIT: b04b16433289ebc60601980b2137b8c365d3496d
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): document /docs usage in backend README
+PARENT: 8b9f9871e5967ad9f3c134f7bb91aa2473617a3c
+19	0	backend/README.md
+
+COMMIT: 8b9f9871e5967ad9f3c134f7bb91aa2473617a3c
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: test(docs): add OpenAPI sync tests and PyYAML dev dependency
+PARENT: a9d40b89a36462897e9f22327726b448c8481502
+1	0	backend/requirements-dev.txt
+100	0	backend/tests/test_openapi.py
+
+COMMIT: a9d40b89a36462897e9f22327726b448c8481502
+DATE: 2026-08-04 15:32:09 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): register docs blueprint in application factory
+PARENT: bb9d7ba474021a4fff4c2dba9b6bfaff7f8d81d4
+5	0	backend/app/__init__.py
+
+COMMIT: bb9d7ba474021a4fff4c2dba9b6bfaff7f8d81d4
+DATE: 2026-08-04 15:31:49 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add Swagger UI blueprint at /docs
+PARENT: 03668e5aba29fb7307a1834535cf3ddbbe3c45e4
+56	0	backend/app/docs.py
+
+COMMIT: 03668e5aba29fb7307a1834535cf3ddbbe3c45e4
+DATE: 2026-08-04 15:31:28 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OPENAPI_ENABLED config for non-prod docs
+PARENT: 14d06fb8f6e997aa020c2e390b3c4bdefb2a9b5c
+8	0	backend/app/config.py
+
+COMMIT: 14d06fb8f6e997aa020c2e390b3c4bdefb2a9b5c
+DATE: 2026-08-04 15:31:05 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add route registry for OpenAPI sync tests
+PARENT: 93bae185f0f54a390ac158f2eb4f0eb334c5b9d1
+67	0	backend/app/openapi_registry.py
+
+COMMIT: 93bae185f0f54a390ac158f2eb4f0eb334c5b9d1
+DATE: 2026-08-04 15:30:33 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI downloads and flaw mapping endpoints
+PARENT: 3d6bbfc9a183f2e8c0436c7a0c1bcade1e5d3d26
+238	2	backend/openapi/openapi.yaml
+
+COMMIT: 3d6bbfc9a183f2e8c0436c7a0c1bcade1e5d3d26
+DATE: 2026-08-04 15:29:50 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI document endpoints and schemas
+PARENT: f09af34ffece61cd825e59f8f33c2a19d975e20b
+140	2	backend/openapi/openapi.yaml
+
+COMMIT: f09af34ffece61cd825e59f8f33c2a19d975e20b
+DATE: 2026-08-04 14:12:29 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware OTA and download endpoints
+PARENT: 6844a753941c6c3f60c3d6817824f92836a97615
+133	2	backend/openapi/openapi.yaml
+
+COMMIT: 6844a753941c6c3f60c3d6817824f92836a97615
+DATE: 2026-08-04 14:11:54 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware publish lifecycle endpoints
+PARENT: 783212e11ce8522e2fa91b2045608eacb02b7817
+75	2	backend/openapi/openapi.yaml
+
+COMMIT: 783212e11ce8522e2fa91b2045608eacb02b7817
+DATE: 2026-08-04 00:17:35 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware get and delete endpoints
+PARENT: 3407ec8fabfd7a37c03ec3b5194317b8322df689
+49	2	backend/openapi/openapi.yaml
+
+COMMIT: 3407ec8fabfd7a37c03ec3b5194317b8322df689
+DATE: 2026-08-04 00:16:15 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI firmware list and upload endpoints
+PARENT: 210441385a181c4930c12bc94f734dfa5a2a393a
+117	1	backend/openapi/openapi.yaml
+
+COMMIT: 210441385a181c4930c12bc94f734dfa5a2a393a
+DATE: 2026-08-03 22:43:12 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: docs(api): add OpenAPI spec stage 1 — health and auth
+PARENT: 91dda3226f26c249ed1a536d4a22351e6247918f
+221	0	backend/openapi/openapi.yaml
+
+COMMIT: 020facc5d0ceb177e0b1d6b14d5c52d17709ed2c
+DATE: 2026-07-22 02:14:38 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Fix admin E2E test for renamed firmware management page.
+PARENT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+4	1	frontend/e2e/auth.spec.js
+
+COMMIT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+DATE: 2026-07-22 02:07:27 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Add firmware version lifecycle management (W15CDONUT-19).
+PARENT: 84a113e1340dc1baf1c8a2fd1a3c50e5641e9ec8
+33	6	backend/README.md
+57	6	backend/app/api/firmware.py
+24	2	backend/seed.py
+15	1	backend/tests/test_download_logging.py
+26	3	backend/tests/test_firmware_list_download.py
+1	1	backend/tests/test_firmware_publish.py
+221	0	backend/tests/test_firmware_status.py
+35	9	firmware/FIRMWARE_UPDATE_WORKFLOW.md
+5	1	frontend/README.md
+185	3	frontend/src/pages/Admin.jsx
+2	4	frontend/src/pages/FirmwareDetail.jsx
+
+COMMIT: 7652ca320db525a7bcd344a92275e9ae108cfc54
+DATE: 2026-07-22 00:23:52 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Add Playwright E2E tests and frontend CI for critical evaluator flows.
+PARENT: 5f861e1dcbc99630f81468d725a7435a968d11f5
+93	0	.github/workflows/frontend-ci.yml
+16	4	backend/README.md
+101	25	backend/seed.py
+11	0	docs/known-gaps.md
+2	0	frontend/.gitignore
+69	5	frontend/README.md
+82	0	frontend/e2e/auth.spec.js
+59	0	frontend/e2e/firmware.spec.js
+37	0	frontend/e2e/helpers.js
+64	0	frontend/package-lock.json
+4	1	frontend/package.json
+26	0	frontend/playwright.config.js
+2	0	frontend/src/components/Button.jsx
+2	1	frontend/src/components/Navbar.jsx
+2	0	frontend/src/config.js
+1	1	frontend/src/pages/Admin.jsx
+4	2	frontend/src/pages/Dashboard.jsx
+1	1	frontend/src/pages/Documentation.jsx
+1	1	frontend/src/pages/DownloadHistory.jsx
+3	2	frontend/src/pages/FirmwareDetail.jsx
+3	2	frontend/src/pages/Login.jsx
+2	2	frontend/src/pages/Register.jsx
+8	0	frontend/vite.config.js
+
+COMMIT: d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+DATE: 2026-07-21 17:22:51 +1000
+AUTHOR: Yuvraj Chhabra <48411485+YUV3571@users.noreply.github.com>
+SUBJECT: Add admin flaw-mapping API and wire Admin upload tagging.
+PARENT: ede592b2bd4781f56ca7d2e236aae8f91b89829b
+22	0	backend/README.md
+1	0	backend/app/api/__init__.py
+128	0	backend/app/api/flaws.py
+264	0	backend/tests/test_flaw_mappings.py
+6	14	docs/known-gaps.md
+84	3	frontend/src/pages/Admin.jsx
+

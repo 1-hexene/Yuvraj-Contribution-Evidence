@@ -1,0 +1,59 @@
+FRONTEND FEATURE PROVENANCE SUMMARY
+===================================
+
+Dashboard feature chain
+-----------------------
+
+4813062 - feat(ui): add dashboard verifier logic
+Parent-state Dashboard.jsx line authors:
+- Wen Ma: 296
+- Qiushi Liang: 86
+- Yuvraj Chhabra: 4
+
+This commit extended a pre-existing Dashboard that was primarily authored by
+other team members.
+
+96c2aeb - feat(ui): add dashboard hero card
+Parent-state Dashboard.jsx line authors:
+- Wen Ma: 295
+- Yuvraj Chhabra: 129
+- Qiushi Liang: 86
+
+This commit built on the Dashboard after Yuvraj's preceding verifier-logic
+changes had already been added.
+
+abdada0 - feat(ui): add dashboard verification panels
+Parent-state Dashboard.jsx line authors:
+- Yuvraj Chhabra: 450
+- Wen Ma: 183
+- Qiushi Liang: 43
+
+By this point, Yuvraj's preceding Dashboard changes accounted for the largest
+share of lines in the file.
+
+Interpretation:
+The three Dashboard commits form a sequential development chain. The first
+substantially extended a pre-existing team-authored Dashboard, while the later
+commits continued developing Yuvraj's own immediately preceding changes.
+
+Dark theme foundations
+----------------------
+
+0f70ffb - feat(ui): add dark theme foundations
+
+New files:
+- frontend/src/components/ui/Alert.jsx
+- frontend/src/components/ui/Badge.jsx
+- frontend/src/components/ui/EmptyState.jsx
+- frontend/src/components/ui/ErrorState.jsx
+- frontend/src/components/ui/LoadingState.jsx
+- frontend/src/components/ui/PageHeader.jsx
+
+Modified existing files:
+- frontend/index.html
+- frontend/src/App.jsx
+- frontend/src/index.css
+- frontend/src/utils/format.js
+
+The commit contains 265 additions and 9 deletions and includes six newly
+created reusable UI component files.

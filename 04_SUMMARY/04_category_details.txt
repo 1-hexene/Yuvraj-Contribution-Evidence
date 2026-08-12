@@ -1,0 +1,204 @@
+CATEGORY: DOCS_OPENAPI
+COMMIT: b7b6f75574afc1078679c1ba7aaa197a809eda51
+DATE: 2026-08-11 00:20:54 +1000
+SUBJECT: fix(docs): load Swagger standalone preset
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 011e924d99d7ca63940ddc5a6c8b4ad23319786c
+DATE: 2026-08-05 11:29:02 +1000
+SUBJECT: style(ui): adjust upload helper text size
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+CATEGORY: TESTING_CI
+COMMIT: 9e4914c729b17514fb15f40ed3a15cdbdd606382
+DATE: 2026-08-04 23:34:45 +1000
+SUBJECT: test(ui): stabilize evaluator E2E login setup
+ 2 files changed, 16 insertions(+), 5 deletions(-)
+
+CATEGORY: TESTING_CI
+COMMIT: 271bfc007edacb2a1214fb3ccf9e13f469e4147d
+DATE: 2026-08-04 23:27:51 +1000
+SUBJECT: test(ui): align E2E expectations with dashboard polish
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+CATEGORY: TESTING_CI
+COMMIT: c8a67bc6ab2a691eb0d7b9e7fc56c09b5465799f
+DATE: 2026-08-04 19:46:04 +1000
+SUBJECT: test(ui): cover dashboard and documentation flows
+ 4 files changed, 85 insertions(+), 3 deletions(-)
+
+CATEGORY: FRONTEND_FEATURE
+COMMIT: abdada08b2ae4527b493367f0a56f54bf445e5f8
+DATE: 2026-08-04 19:45:47 +1000
+SUBJECT: feat(ui): add dashboard verification panels
+ 1 file changed, 127 insertions(+), 28 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 2cf6e6d24b2d34419c5ef36607cd24c4caaf92d6
+DATE: 2026-08-04 19:45:42 +1000
+SUBJECT: feat(ui): polish dashboard rows
+ 1 file changed, 72 insertions(+), 117 deletions(-)
+
+CATEGORY: FRONTEND_FEATURE
+COMMIT: 96c2aeb64702249a8458225c05b732061c17572c
+DATE: 2026-08-04 19:45:31 +1000
+SUBJECT: feat(ui): add dashboard hero card
+ 1 file changed, 251 insertions(+), 40 deletions(-)
+
+CATEGORY: FRONTEND_FEATURE
+COMMIT: 4813062471179dc1ebc3c0ea66c6faf79e0f9922
+DATE: 2026-08-04 19:45:17 +1000
+SUBJECT: feat(ui): add dashboard verifier logic
+ 1 file changed, 125 insertions(+), 1 deletion(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 45e5ad93f4ec50464f539244b4ef066edc1fc5de
+DATE: 2026-08-04 19:44:36 +1000
+SUBJECT: feat(ui): polish documentation search
+ 1 file changed, 190 insertions(+), 122 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: a62b3250b363eeafae89064b32600162320772fc
+DATE: 2026-08-04 19:44:31 +1000
+SUBJECT: refactor(ui): prepare documentation state handling
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 2ffa3cf44a95ce7a490d1ddc2ded2324825b62a6
+DATE: 2026-08-04 19:42:47 +1000
+SUBJECT: feat(ui): polish download history
+ 1 file changed, 95 insertions(+), 74 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 7bca5e90e33884816072c0026ea42a7cfc7ef192
+DATE: 2026-08-04 19:42:42 +1000
+SUBJECT: feat(ui): polish admin upload forms
+ 1 file changed, 159 insertions(+), 129 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: ba77f2be914698c7cea03d21576d0e5c53044a6f
+DATE: 2026-08-04 19:42:28 +1000
+SUBJECT: feat(ui): polish firmware detail page
+ 1 file changed, 140 insertions(+), 126 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: 923555f0e6b36155d5fa7607ff5512d027a716eb
+DATE: 2026-08-04 19:42:23 +1000
+SUBJECT: feat(ui): polish shell controls
+ 4 files changed, 62 insertions(+), 55 deletions(-)
+
+CATEGORY: POLISH_REFACTOR
+COMMIT: c395d7452993c358fe39545b2fa79d38b402ad66
+DATE: 2026-08-04 19:42:13 +1000
+SUBJECT: feat(ui): polish auth screens
+ 5 files changed, 69 insertions(+), 109 deletions(-)
+
+CATEGORY: FRONTEND_FEATURE
+COMMIT: 0f70ffb7b381e268f4e09b78e6cfccb4af04ba28
+DATE: 2026-08-04 19:42:08 +1000
+SUBJECT: feat(ui): add dark theme foundations
+ 10 files changed, 265 insertions(+), 9 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 0f4f385b47f1a3dbb87408571bbdf82c93a06e01
+DATE: 2026-08-04 15:32:09 +1000
+SUBJECT: docs(api): document /docs usage in backend README
+ 1 file changed, 19 insertions(+)
+
+CATEGORY: TESTING_CI
+COMMIT: fec946c1ecdbddb4d4ec7f46ace0189f18b3539c
+DATE: 2026-08-04 15:32:09 +1000
+SUBJECT: test(docs): add OpenAPI sync tests and PyYAML dev dependency
+ 2 files changed, 101 insertions(+)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: b7fa5ac48c2f952e6e3bdc169de89f30753ce3a9
+DATE: 2026-08-04 15:32:09 +1000
+SUBJECT: docs(api): register docs blueprint in application factory
+ 1 file changed, 5 insertions(+)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 6bd9c0be5dae2cecc0a635ade698863eb34c11b1
+DATE: 2026-08-04 15:31:49 +1000
+SUBJECT: docs(api): add Swagger UI blueprint at /docs
+ 1 file changed, 56 insertions(+)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 7c08d0db14014a0512e75ca0ac40a4354705b103
+DATE: 2026-08-04 15:31:28 +1000
+SUBJECT: docs(api): add OPENAPI_ENABLED config for non-prod docs
+ 1 file changed, 8 insertions(+)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 983e4cb3d41772c960130456f508f73544a6b366
+DATE: 2026-08-04 15:31:05 +1000
+SUBJECT: docs(api): add route registry for OpenAPI sync tests
+ 1 file changed, 67 insertions(+)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 41aacee53156ff08ab57ef35793fb386f0a53998
+DATE: 2026-08-04 15:30:33 +1000
+SUBJECT: docs(api): add OpenAPI downloads and flaw mapping endpoints
+ 1 file changed, 238 insertions(+), 2 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: d8b66d758fe4ba6d47f6e84e300aa103b8803055
+DATE: 2026-08-04 15:29:50 +1000
+SUBJECT: docs(api): add OpenAPI document endpoints and schemas
+ 1 file changed, 140 insertions(+), 2 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: d1a1bd8ef09f171cc551c94979daf84d90397b3d
+DATE: 2026-08-04 14:12:29 +1000
+SUBJECT: docs(api): add OpenAPI firmware OTA and download endpoints
+ 1 file changed, 133 insertions(+), 2 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 9614a41b860f948856c31ac2c431c4d885d5e29a
+DATE: 2026-08-04 14:11:54 +1000
+SUBJECT: docs(api): add OpenAPI firmware publish lifecycle endpoints
+ 1 file changed, 75 insertions(+), 2 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 6ffa8ae4e63655461e63bae2046013aac5547905
+DATE: 2026-08-04 00:17:35 +1000
+SUBJECT: docs(api): add OpenAPI firmware get and delete endpoints
+ 1 file changed, 49 insertions(+), 2 deletions(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: 0a6a503926130117cea6cdd0e6736fb8846d3a7f
+DATE: 2026-08-04 00:16:15 +1000
+SUBJECT: docs(api): add OpenAPI firmware list and upload endpoints
+ 1 file changed, 117 insertions(+), 1 deletion(-)
+
+CATEGORY: DOCS_OPENAPI
+COMMIT: f6c727bf70aec8b641551b2969b65df07ee3b819
+DATE: 2026-08-03 22:43:12 +1000
+SUBJECT: docs(api): add OpenAPI spec stage 1 — health and auth
+ 1 file changed, 221 insertions(+)
+
+CATEGORY: TESTING_CI
+COMMIT: 020facc5d0ceb177e0b1d6b14d5c52d17709ed2c
+DATE: 2026-07-22 02:14:38 +1000
+SUBJECT: Fix admin E2E test for renamed firmware management page.
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+CATEGORY: CORE_FEATURE
+COMMIT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+DATE: 2026-07-22 02:07:27 +1000
+SUBJECT: Add firmware version lifecycle management (W15CDONUT-19).
+ 11 files changed, 604 insertions(+), 36 deletions(-)
+
+CATEGORY: TESTING_CI
+COMMIT: 7652ca320db525a7bcd344a92275e9ae108cfc54
+DATE: 2026-07-22 00:23:52 +1000
+SUBJECT: Add Playwright E2E tests and frontend CI for critical evaluator flows.
+ 23 files changed, 593 insertions(+), 47 deletions(-)
+
+CATEGORY: CORE_FEATURE
+COMMIT: d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+DATE: 2026-07-21 17:22:51 +1000
+SUBJECT: Add admin flaw-mapping API and wire Admin upload tagging.
+ 6 files changed, 505 insertions(+), 17 deletions(-)
+

@@ -1,0 +1,71 @@
+======================================================================
+COMMIT: d1eb224bc5c8f032ab976512d0e45b47f1ac09d7
+SUBJECT: Add admin flaw-mapping API and wire Admin upload tagging.
+
+FILE: backend/README.md
+Pre-existing line authors at parent commit:
+ 233 Kshitij Deodhar
+
+FILE: backend/app/api/__init__.py
+Pre-existing line authors at parent commit:
+  18 Kshitij Deodhar
+
+FILE: docs/known-gaps.md
+Pre-existing line authors at parent commit:
+  67 Wen Ma
+
+FILE: frontend/src/pages/Admin.jsx
+Pre-existing line authors at parent commit:
+ 184 Wen Ma
+
+======================================================================
+COMMIT: 7b9d54f1cfac19a6e138104022cbeb9458d887a2
+SUBJECT: Add firmware version lifecycle management (W15CDONUT-19).
+
+FILE: backend/README.md
+Pre-existing line authors at parent commit:
+ 229 Kshitij Deodhar
+  38 Yuvraj Chhabra
+
+FILE: backend/app/api/firmware.py
+Pre-existing line authors at parent commit:
+ 139 Qiushi Liang
+  85 Kshitij Deodhar
+
+FILE: backend/seed.py
+Pre-existing line authors at parent commit:
+ 101 Yuvraj Chhabra
+  39 Kshitij Deodhar
+
+FILE: backend/tests/test_download_logging.py
+Pre-existing line authors at parent commit:
+  89 Kshitij Deodhar
+
+FILE: backend/tests/test_firmware_list_download.py
+Pre-existing line authors at parent commit:
+  89 Kshitij Deodhar
+
+FILE: backend/tests/test_firmware_publish.py
+Pre-existing line authors at parent commit:
+ 231 Qiushi Liang
+
+FILE: firmware/FIRMWARE_UPDATE_WORKFLOW.md
+Pre-existing line authors at parent commit:
+ 225 Qiushi Liang
+
+FILE: frontend/README.md
+Pre-existing line authors at parent commit:
+  69 Yuvraj Chhabra
+  64 Wen Ma
+   2 Kshitij Deodhar
+
+FILE: frontend/src/pages/Admin.jsx
+Pre-existing line authors at parent commit:
+ 180 Wen Ma
+  85 Yuvraj Chhabra
+
+FILE: frontend/src/pages/FirmwareDetail.jsx
+Pre-existing line authors at parent commit:
+ 216 Wen Ma
+   3 Yuvraj Chhabra
+

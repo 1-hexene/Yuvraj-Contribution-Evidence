@@ -1,0 +1,177 @@
+EXISTING-FEATURE PROVENANCE CASES
+=================================
+
+CASE 1 — FIRMWARE LIFECYCLE MANAGEMENT
+--------------------------------------
+
+Later Yuvraj commit:
+7b9d54f — Add firmware version lifecycle management (W15CDONUT-19).
+
+Earlier relevant implementation:
+
+f8305b22 — Qiushi Liang — 2026-07-11
+Relevant pre-existing functionality included:
+- PATCH /api/firmware/{id}/publish
+- setting firmware.status = "published"
+- setting published_at
+- setting is_current = true
+- clearing is_current from other firmware versions
+- PATCH /api/firmware/{id}/unpublish
+- returning published firmware to draft
+
+a73da999 — Qiushi Liang — 2026-07-13
+Relevant pre-existing functionality included:
+- GET /api/firmware/update-manifest
+- selecting firmware where status="published"
+- selecting the version where is_current=true
+- returning version, filename, checksum, published_at and download information
+
+Other pre-existing lifecycle behaviour:
+- draft / published lifecycle states
+- firmware status handling
+- current-version selection
+- published_at
+- is_current
+
+What 7b9d54f added or extended:
+- retired lifecycle status
+- retire functionality
+- additional role-aware visibility/access behaviour
+- get-by-id lifecycle behaviour
+- broader Admin UI integration
+- additional tests
+- lifecycle documentation
+- other lifecycle refinements
+
+Change structure:
+- 604 additions
+- 36 deletions
+- 1 new file
+- 10 modified existing files
+- 221 additions in the new file
+- 383 additions in pre-existing files
+
+Finding:
+The repository already contained a functioning firmware lifecycle foundation
+before 7b9d54f. This commit substantially extended and integrated that existing
+implementation rather than introducing firmware lifecycle management from
+scratch.
+
+
+CASE 2 — FLAW MAPPING
+---------------------
+
+Later Yuvraj commit:
+d1eb224 — Add admin flaw-mapping API and wire Admin upload tagging.
+
+Earlier relevant implementation / specification:
+
+27b327fd — Wen Ma — 2026-07-15
+docs/known-gaps.md documented that:
+- frontend/src/pages/Admin.jsx already collected ETSI EN 303 645 provisions
+  and MITRE ATT&CK techniques;
+- the FlawMapping data model already existed;
+- the model already contained etsi_provision and mitre_attack fields;
+- the firmware_flaws many-to-many relationship between Firmware and
+  FlawMapping already existed;
+- the missing work was a backend/API route to create and link FlawMapping
+  records from the submitted tags.
+
+The document explicitly identified the required next implementation step as
+extending POST /api/firmware or adding another endpoint to create and link
+FlawMapping records.
+
+What d1eb224 added:
+- backend/app/api/flaws.py
+- backend/tests/test_flaw_mappings.py
+- backend API/CRUD implementation
+- API registration/integration
+- Admin UI integration
+- documentation updates
+
+Change structure:
+- 505 additions
+- 17 deletions
+- 2 new files
+- 4 modified existing files
+- 392 additions in new files
+- 113 additions in pre-existing files
+
+Finding:
+d1eb224 contains substantial new backend implementation. However, it completed
+the missing backend/API layer of a feature whose data model, relationship,
+frontend-side tagging behaviour and implementation requirements already
+existed in the repository. It should therefore not be interpreted as
+originating the complete flaw-mapping feature from scratch.
+
+
+CASE 3 — DASHBOARD VERIFIER / UPDATE-CHECK UI
+---------------------------------------------
+
+Later Yuvraj commit:
+4813062 — feat(ui): add dashboard verifier logic
+
+Earlier relevant frontend implementation:
+
+Dashboard.jsx already existed before 4813062.
+
+Parent-state line provenance before 4813062:
+- Wen Ma: 296 lines
+- Qiushi Liang: 86 lines
+- Yuvraj Chhabra: 4 lines
+
+Examples of earlier Dashboard-related commits include:
+- 5babd695 — Wen Ma
+- 3009f460 — Wen Ma
+- 4def7625 — Wen Ma
+- 4b862e9e — Wen Ma
+- 41058006 — Wen Ma
+- e1ba382c — Wen Ma
+- 571b3891 — Wen Ma
+
+Earlier relevant backend implementation:
+
+a73da999 — Qiushi Liang — 2026-07-13
+Already implemented the firmware update-manifest backend capability used to
+expose the current published firmware and update information.
+
+What 4813062 added:
+- frontend verification state and controls
+- local firmware-file verification logic
+- update-check interaction
+- SHA-256 / checksum presentation and comparison logic
+- frontend integration with existing backend update information
+
+Change size:
+- 125 additions
+- 1 deletion
+- modified existing frontend/src/pages/Dashboard.jsx
+
+Finding:
+4813062 added genuine new frontend verifier/update-check logic. However, the
+work was implemented on top of an existing Dashboard and existing backend
+firmware-update capability rather than introducing a new end-to-end verifier
+or update system from scratch.
+
+
+OVERALL PROVENANCE FINDING
+--------------------------
+
+The three cases do not have the same strength and should not be treated as
+equivalent:
+
+1. Firmware lifecycle management:
+   Strongest example of a later feature-labelled contribution extending
+   substantial functionality that already existed.
+
+2. Flaw mapping:
+   Substantial new backend implementation, but built on an already existing
+   data model, relationship, frontend requirement and explicitly documented
+   implementation gap.
+
+3. Dashboard verifier:
+   Genuine new frontend logic, but implemented on top of an existing Dashboard
+   and existing backend update capability.
+
+These findings concern repository provenance only. They do not establish
+contributor intent and do not attempt to infer work performed outside Git.

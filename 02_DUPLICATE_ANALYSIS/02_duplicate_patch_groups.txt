@@ -1,0 +1,65 @@
+PATCH-ID: e3b2885083139b8f5ee92485a7d28f658f15f60b
+COUNT: 2
+e3b2885083139b8f5ee92485a7d28f658f15f60b | fec946c1ecdbddb4d4ec7f46ace0189f18b3539c | 2026-08-04 15:32:09 +1000 | test(docs): add OpenAPI sync tests and PyYAML dev dependency
+e3b2885083139b8f5ee92485a7d28f658f15f60b | 8b9f9871e5967ad9f3c134f7bb91aa2473617a3c | 2026-08-04 15:32:09 +1000 | test(docs): add OpenAPI sync tests and PyYAML dev dependency
+------------------------------------------------------------
+PATCH-ID: 81ed4fe518f10557410dbe90e0998f3abe972590
+COUNT: 2
+81ed4fe518f10557410dbe90e0998f3abe972590 | 6bd9c0be5dae2cecc0a635ade698863eb34c11b1 | 2026-08-04 15:31:49 +1000 | docs(api): add Swagger UI blueprint at /docs
+81ed4fe518f10557410dbe90e0998f3abe972590 | bb9d7ba474021a4fff4c2dba9b6bfaff7f8d81d4 | 2026-08-04 15:31:49 +1000 | docs(api): add Swagger UI blueprint at /docs
+------------------------------------------------------------
+PATCH-ID: 0f7e13382b308c7e953e20bd13944784cb794946
+COUNT: 2
+0f7e13382b308c7e953e20bd13944784cb794946 | 41aacee53156ff08ab57ef35793fb386f0a53998 | 2026-08-04 15:30:33 +1000 | docs(api): add OpenAPI downloads and flaw mapping endpoints
+0f7e13382b308c7e953e20bd13944784cb794946 | 93bae185f0f54a390ac158f2eb4f0eb334c5b9d1 | 2026-08-04 15:30:33 +1000 | docs(api): add OpenAPI downloads and flaw mapping endpoints
+------------------------------------------------------------
+PATCH-ID: ef3fb20186bb1df19b85a076e727d668aa5740e1
+COUNT: 2
+ef3fb20186bb1df19b85a076e727d668aa5740e1 | 0a6a503926130117cea6cdd0e6736fb8846d3a7f | 2026-08-04 00:16:15 +1000 | docs(api): add OpenAPI firmware list and upload endpoints
+ef3fb20186bb1df19b85a076e727d668aa5740e1 | 3407ec8fabfd7a37c03ec3b5194317b8322df689 | 2026-08-04 00:16:15 +1000 | docs(api): add OpenAPI firmware list and upload endpoints
+------------------------------------------------------------
+PATCH-ID: 84e9c2c1d60bda89f04814ad68e1c2f7393d91e3
+COUNT: 2
+84e9c2c1d60bda89f04814ad68e1c2f7393d91e3 | 9614a41b860f948856c31ac2c431c4d885d5e29a | 2026-08-04 14:11:54 +1000 | docs(api): add OpenAPI firmware publish lifecycle endpoints
+84e9c2c1d60bda89f04814ad68e1c2f7393d91e3 | 6844a753941c6c3f60c3d6817824f92836a97615 | 2026-08-04 14:11:54 +1000 | docs(api): add OpenAPI firmware publish lifecycle endpoints
+------------------------------------------------------------
+PATCH-ID: 61c25b0e1a4af44f9c5080ad4804b100c9325781
+COUNT: 2
+61c25b0e1a4af44f9c5080ad4804b100c9325781 | 7c08d0db14014a0512e75ca0ac40a4354705b103 | 2026-08-04 15:31:28 +1000 | docs(api): add OPENAPI_ENABLED config for non-prod docs
+61c25b0e1a4af44f9c5080ad4804b100c9325781 | 03668e5aba29fb7307a1834535cf3ddbbe3c45e4 | 2026-08-04 15:31:28 +1000 | docs(api): add OPENAPI_ENABLED config for non-prod docs
+------------------------------------------------------------
+PATCH-ID: 452eb4be36e4cc81e44a5d49b9aad8545df921d4
+COUNT: 2
+452eb4be36e4cc81e44a5d49b9aad8545df921d4 | d8b66d758fe4ba6d47f6e84e300aa103b8803055 | 2026-08-04 15:29:50 +1000 | docs(api): add OpenAPI document endpoints and schemas
+452eb4be36e4cc81e44a5d49b9aad8545df921d4 | 3d6bbfc9a183f2e8c0436c7a0c1bcade1e5d3d26 | 2026-08-04 15:29:50 +1000 | docs(api): add OpenAPI document endpoints and schemas
+------------------------------------------------------------
+PATCH-ID: 158d85ad34506700dd114d6c58ac15152cd6b55c
+COUNT: 2
+158d85ad34506700dd114d6c58ac15152cd6b55c | b7fa5ac48c2f952e6e3bdc169de89f30753ce3a9 | 2026-08-04 15:32:09 +1000 | docs(api): register docs blueprint in application factory
+158d85ad34506700dd114d6c58ac15152cd6b55c | a9d40b89a36462897e9f22327726b448c8481502 | 2026-08-04 15:32:09 +1000 | docs(api): register docs blueprint in application factory
+------------------------------------------------------------
+PATCH-ID: 83c8329b701ab149fc8619ad39590284dc26df1b
+COUNT: 2
+83c8329b701ab149fc8619ad39590284dc26df1b | 0f4f385b47f1a3dbb87408571bbdf82c93a06e01 | 2026-08-04 15:32:09 +1000 | docs(api): document /docs usage in backend README
+83c8329b701ab149fc8619ad39590284dc26df1b | b04b16433289ebc60601980b2137b8c365d3496d | 2026-08-04 15:32:09 +1000 | docs(api): document /docs usage in backend README
+------------------------------------------------------------
+PATCH-ID: e55bab972b8c656d2c0bf9023a67a3f854a7057f
+COUNT: 2
+e55bab972b8c656d2c0bf9023a67a3f854a7057f | d1a1bd8ef09f171cc551c94979daf84d90397b3d | 2026-08-04 14:12:29 +1000 | docs(api): add OpenAPI firmware OTA and download endpoints
+e55bab972b8c656d2c0bf9023a67a3f854a7057f | f09af34ffece61cd825e59f8f33c2a19d975e20b | 2026-08-04 14:12:29 +1000 | docs(api): add OpenAPI firmware OTA and download endpoints
+------------------------------------------------------------
+PATCH-ID: e275ab00b8efce47026c3c8097557e7253b12293
+COUNT: 2
+e275ab00b8efce47026c3c8097557e7253b12293 | 6ffa8ae4e63655461e63bae2046013aac5547905 | 2026-08-04 00:17:35 +1000 | docs(api): add OpenAPI firmware get and delete endpoints
+e275ab00b8efce47026c3c8097557e7253b12293 | 783212e11ce8522e2fa91b2045608eacb02b7817 | 2026-08-04 00:17:35 +1000 | docs(api): add OpenAPI firmware get and delete endpoints
+------------------------------------------------------------
+PATCH-ID: 878015b7e25ed10375d24b7708f898b7132d0d45
+COUNT: 2
+878015b7e25ed10375d24b7708f898b7132d0d45 | f6c727bf70aec8b641551b2969b65df07ee3b819 | 2026-08-03 22:43:12 +1000 | docs(api): add OpenAPI spec stage 1 — health and auth
+878015b7e25ed10375d24b7708f898b7132d0d45 | 210441385a181c4930c12bc94f734dfa5a2a393a | 2026-08-03 22:43:12 +1000 | docs(api): add OpenAPI spec stage 1 — health and auth
+------------------------------------------------------------
+PATCH-ID: 46e70ef321407489ed2eed22989cdd59a927d565
+COUNT: 2
+46e70ef321407489ed2eed22989cdd59a927d565 | 983e4cb3d41772c960130456f508f73544a6b366 | 2026-08-04 15:31:05 +1000 | docs(api): add route registry for OpenAPI sync tests
+46e70ef321407489ed2eed22989cdd59a927d565 | 14d06fb8f6e997aa020c2e390b3c4bdefb2a9b5c | 2026-08-04 15:31:05 +1000 | docs(api): add route registry for OpenAPI sync tests
+------------------------------------------------------------

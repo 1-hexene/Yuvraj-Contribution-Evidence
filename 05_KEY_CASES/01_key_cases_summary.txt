@@ -1,0 +1,120 @@
+KEY CONTRIBUTION CASES
+======================
+
+1. Admin flaw-mapping feature
+-----------------------------
+
+Commit:
+d1eb224 - Add admin flaw-mapping API and wire Admin upload tagging.
+
+Change size:
+505 additions, 17 deletions.
+
+Structure:
+- 2 new files
+- 4 modified existing files
+
+New-file additions:
+392
+
+Existing-file additions:
+113
+
+Key new files:
+- backend/app/api/flaws.py
+- backend/tests/test_flaw_mappings.py
+
+Assessment:
+This commit introduced substantial new flaw-mapping functionality, including
+a new backend API module and dedicated tests, while also integrating the
+feature into existing documentation and the Admin UI.
+
+
+2. Firmware lifecycle management
+--------------------------------
+
+Commit:
+7b9d54f - Add firmware version lifecycle management (W15CDONUT-19).
+
+Change size:
+604 additions, 36 deletions.
+
+Structure:
+- 1 new file
+- 10 modified existing files
+
+New-file additions:
+221
+
+Existing-file additions:
+383
+
+Key pre-existing modules modified included:
+- backend/app/api/firmware.py
+- backend/tests/test_firmware_publish.py
+- firmware/FIRMWARE_UPDATE_WORKFLOW.md
+- frontend/src/pages/Admin.jsx
+- frontend/src/pages/FirmwareDetail.jsx
+
+Assessment:
+This was a substantial functional extension of the existing firmware,
+frontend, testing and workflow system rather than an isolated new subsystem.
+
+
+3. Dashboard feature chain
+--------------------------
+
+Commits:
+4813062 - feat(ui): add dashboard verifier logic
+96c2aeb - feat(ui): add dashboard hero card
+abdada0 - feat(ui): add dashboard verification panels
+
+Combined additions:
+503
+
+The first commit substantially extended an existing Dashboard. At its parent
+state, Dashboard.jsx contained:
+- Wen Ma: 296 lines
+- Qiushi Liang: 86 lines
+- Yuvraj Chhabra: 4 lines
+
+The later commits then built on Yuvraj's own immediately preceding Dashboard
+changes.
+
+By the parent state of abdada0, Dashboard.jsx contained:
+- Yuvraj Chhabra: 450 lines
+- Wen Ma: 183 lines
+- Qiushi Liang: 43 lines
+
+Assessment:
+The Dashboard work represents a genuine sequential frontend contribution.
+It began by extending a pre-existing team-authored page and then developed
+into a larger Yuvraj-authored feature chain.
+
+
+4. Dark theme and reusable UI components
+----------------------------------------
+
+Commit:
+0f70ffb - feat(ui): add dark theme foundations
+
+Change size:
+265 additions, 9 deletions.
+
+New files:
+- frontend/src/components/ui/Alert.jsx
+- frontend/src/components/ui/Badge.jsx
+- frontend/src/components/ui/EmptyState.jsx
+- frontend/src/components/ui/ErrorState.jsx
+- frontend/src/components/ui/LoadingState.jsx
+- frontend/src/components/ui/PageHeader.jsx
+
+Modified existing files:
+- frontend/index.html
+- frontend/src/App.jsx
+- frontend/src/index.css
+- frontend/src/utils/format.js
+
+Assessment:
+This commit added new reusable frontend UI infrastructure and modified
+existing application-level styling and utilities.

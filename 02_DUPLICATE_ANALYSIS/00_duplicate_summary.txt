@@ -1,0 +1,17 @@
+YUVRAJ PATCH DEDUPLICATION SUMMARY
+==================================
+
+Raw non-merge commits: 47
+Unique patch IDs: 34
+Duplicate patch groups: 13
+Raw commits belonging to duplicate groups: 26
+
+Method:
+Exact duplicate changes were identified using:
+
+    git patch-id --stable
+
+Commits with the same stable patch ID contain equivalent Git patches even where
+their commit SHA differs.
+
+The 47 raw non-merge commits therefore represent 34 unique logical patches.
