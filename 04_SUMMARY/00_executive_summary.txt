@@ -174,7 +174,7 @@ Analysis of commit structures and timestamps shows strong evidence of commit cou
 - Second-level micro-commit batching: e.g. 4 separate commits modifying Dashboard.jsx within 30 seconds on 4 August at 19:45; 5 single-file commits for Swagger UI setup in under 1 minute at 15:31.
 - Document slicing: openapi.yaml was split into 7 separate logical commits.
 
-While the underlying code changes represent legitimate engineering work, the systematic slicing of changes into single-file micro-commits created seconds apart indicates intentional commit count inflation (刷 Commit).
+While the underlying code changes represent legitimate engineering work, the systematic slicing of changes into single-file micro-commits created seconds apart indicates intentional commit count inflation (artificial commit count padding).
 
 
 OVERALL FINDING
